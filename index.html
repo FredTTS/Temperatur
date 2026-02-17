@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Temperaturlogg</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🌡️ Temperaturlogg</h1>
+      <p class="subtitle">8 rum · max 1 gång per rum per dag</p>
+    </header>
+
+    <section id="settings-section" class="card">
+      <h2>Inställningar</h2>
+      <p class="hint">Fyll i en gång. Token och repo delas mellan alla 3 telefoner.</p>
+      <label>
+        <span>GitHub Personal Access Token</span>
+        <input type="password" id="token" placeholder="ghp_...">
+      </label>
+      <label>
+        <span>GitHub-användare (ägare av repot)</span>
+        <input type="text" id="owner" placeholder="ditt-användarnamn">
+      </label>
+      <label>
+        <span>Reponamn</span>
+        <input type="text" id="repo" placeholder="temperatur-data">
+      </label>
+      <button type="button" id="save-settings">Spara inställningar</button>
+      <p id="settings-status" class="status"></p>
+    </section>
+
+    <section id="form-section" class="card">
+      <h2>Registrera temperatur</h2>
+      <label>
+        <span>Datum</span>
+        <input type="date" id="entry-date" required>
+      </label>
+      <div class="rooms" id="rooms-container">
+        <!-- 8 room inputs filled by JS -->
+      </div>
+      <p id="form-hint" class="hint"></p>
+      <button type="button" id="submit-entry">Spara temperaturer</button>
+      <p id="form-status" class="status"></p>
+    </section>
+
+    <section id="export-section" class="card">
+      <h2>Exportera till Excel</h2>
+      <p class="hint">Ladda ner alla sparade temperaturer som Excel-fil.</p>
+      <button type="button" id="export-excel">Ladda ner Excel</button>
+      <p id="export-status" class="status"></p>
+    </section>
+
+    <section id="data-section" class="card">
+      <h2>Sparade dagar</h2>
+      <p id="data-summary" class="hint">Laddar...</p>
+      <ul id="saved-dates-list"></ul>
+    </section>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
